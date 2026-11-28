@@ -104,11 +104,12 @@ target_include_directories(BACKEND
 		${CMAKE_CURRENT_SOURCE_DIR}/src/internal
 )
 
-# インストール済み Rcpp のヘッダを同梱 include より優先する (configure から渡される)
-if(RCPP_INCLUDE_DIR)
-  message(STATUS "Using installed Rcpp headers: ${RCPP_INCLUDE_DIR}")
-  target_include_directories(BACKEND BEFORE PUBLIC ${RCPP_INCLUDE_DIR})
+# インストール済み Rcpp / RcppArmadillo のヘッダ (configure から渡される)
+if(NOT RCPP_INCLUDE_DIRS)
+  message(FATAL_ERROR "RCPP_INCLUDE_DIRS is not set. Build via R CMD INSTALL (configure).")
 endif()
+message(STATUS "Using installed Rcpp/RcppArmadillo headers: ${RCPP_INCLUDE_DIRS}")
+target_include_directories(BACKEND PUBLIC ${RCPP_INCLUDE_DIRS})
 
 # リンクライブラリ（出力ファイル名は 'BACKEND' になるか）
 target_link_libraries(BACKEND

@@ -1,7 +1,4 @@
-# インストール済み Rcpp のヘッダを同梱 (backend/include/Rcpp) より優先する
-# (R 4.6 で Rf_findVarInFrame 等が非公開化され、古い同梱 Rcpp ヘッダはビルド不可)
-RCPP_INC := $(shell "$(R_HOME)/bin/Rscript" -e "cat(system.file('include', package = 'Rcpp'))")
-PKG_CPPFLAGS = -I"$(RCPP_INC)"
+# Rcpp / RcppArmadillo のヘッダは DESCRIPTION の LinkingTo で自動的に追加される
 PKG_CPPFLAGS += -I./backend/include -I/usr/local/include/eigen3 -fPIC
 # Force armadillo "current" version and 64-bit uword across RcppInterface.cpp too,
 # matching backend/CMakeLists.txt. Otherwise arma::Mat ABI differs from libBACKEND.so.
