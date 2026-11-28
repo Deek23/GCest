@@ -20,7 +20,17 @@ cd "$BUILD_DIR" || {
 CUDA_OPT="${GCEST_WITH_CUDA:-OFF}"
 echo "** WITH_CUDA=${CUDA_OPT} **"
 
-cmake .. -DCMAKE_BUILD_TYPE=Release -DWITH_CUDA=${CUDA_OPT} || {
+# インストール済み Rcpp のヘッダを使う (同梱の古い Rcpp ヘッダは新しい R で API 不整合を起こすため)
+# R 4.6 では Rf_findVarInFrame 等が非公開化されており、Rcpp >= 1.1.1 が必要
+: "${R_HOME:=$(R RHOME)}"
+RCPP_INC=$("${R_HOME}/bin/Rscript" -e "cat(system.file('include', package = 'Rcpp'))")
+if [ -z "$RCPP_INC" ] || [ ! -f "$RCPP_INC/Rcpp.h" ]; then
+	echo "Installed Rcpp headers not found. Please install Rcpp (>= 1.1.1)."
+	exit 1
+fi
+echo "** Rcpp include: ${RCPP_INC} **"
+
+cmake .. -DCMAKE_BUILD_TYPE=Release -DWITH_CUDA=${CUDA_OPT} -DRCPP_INCLUDE_DIR="${RCPP_INC}" || {
 	echo "CMake configuration failed..."
 	exit 1
 }
