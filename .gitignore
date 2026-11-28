@@ -1,0 +1,5 @@
+src/backend/build/*
+.vscode/*
+.claude/*
+*.so
+*.o
