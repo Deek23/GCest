@@ -3,7 +3,7 @@ GCest.parameters <- list(
   , "Mitscherlich" = c(40.0, 1.0, 0.07)  # Mitscherlich (a, b, k)
   , "Gompertz"     = c(40.0, 2.0, 0.1)  # Gompertz (K, b, c)
   , "Richards"     = c(40.0, 0.7, 0.07)  # Richards (a, k, m)
-  , "Logistic"    = c(1.0, 0.07, 40.0)  # Logistic (a, b, m)
+  , "Logistic"    = c(0.05, 0.1, 40.0)  # Logistic (a, b, m)
 )
 
 GCest <- function(inputRaster, curveID = 1, initparam = GCest.parameters[[curveID]], max_iter = 500, useCUDA = FALSE) {

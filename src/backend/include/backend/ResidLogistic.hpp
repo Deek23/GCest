@@ -27,12 +27,13 @@ struct LogisticResidual {
   // 関数式のテンプレート
   template <typename T>
   bool operator()(const T* const p, T* residual) const {
-    // ロジスティック式：  f(x) = m/(1 + exp(a-b*x_)) - m/(1 + exp(a)
-    // a = p[0]
-    // b = p[1]
-    // m = p[2]
+    // ロジスティック式（原点通過型）：  f(x) = (m + b)/(1 + (m/b) * exp(-a*x)) - b
+    // a = p[0] : 成長速度
+    // b = p[1] : 形状パラメータ（大きいほど変曲点が若齢側に移り、b → ∞ でミッチャーリッヒ型 m(1 - exp(-a*x)) に近づく）
+    // m = p[2] : 漸近樹高（x → ∞ で f(x) → m）
+    // f(0) = 0、変曲点は x = ln(m/b)/a（b < m のとき）
     // y - f(x) を残差とする
-    residual[0] = y_ - (p[2] / (1.0 + exp(p[0] + p[1] * x_)) - p[2] / (1.0 + exp(p[0])));
+    residual[0] = y_ - ((p[2] + p[1]) / (1.0 + (p[2] / p[1]) * exp(- p[0] * x_)) - p[1]);
     return true;
   }
 

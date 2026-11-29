@@ -69,10 +69,10 @@ namespace backend
 				// パラメータ範囲指定
       // a
       problem.SetParameterLowerBound(p, 0, 0.01);
-      problem.SetParameterUpperBound(p, 0, 1.5);
+      problem.SetParameterUpperBound(p, 0, 0.50);
       // b
-      problem.SetParameterLowerBound(p, 1, 0.05);
-      problem.SetParameterUpperBound(p, 1, 0.2);
+      problem.SetParameterLowerBound(p, 1, 0.01);
+      problem.SetParameterUpperBound(p, 1, 10.0);
       // m
       problem.SetParameterLowerBound(p, 2, 10.0);
       problem.SetParameterUpperBound(p, 2, 80.0);
