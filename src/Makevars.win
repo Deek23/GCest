@@ -1,2 +1,44 @@
-PKG_CPPFLAGS += -I./backend/include
-PKG_LIBS += -L. -lBACKEND
+# Windows (Rtools45 / x86_64-w64-mingw32.static.posix) 用ビルド設定
+#
+# Linux では configure -> CMake で libBACKEND.so を作ってリンクしているが、
+# Windows では別 DLL (BACKEND.dll) にすると R が libs/x64 へインストールせず、
+# また arma::Mat などの C++ 型を DLL 境界で受け渡すことになり不安定になる。
+# そのため backend のソースを GCest.dll に直接コンパイルし、
+# ceres-solver / boost_timer は静的ライブラリとしてリンクする。
+#
+# 前提: src/backend/win/lib/libceres.a, src/backend/win/include/{ceres,eigen3}
+#       (Rtools でビルド済みのもの。ceres は miniglog 構成)
+#       Linux ビルドでシステムの ceres / Eigen より優先されてしまわないよう、
+#       Windows 専用の依存物は src/backend/win/ 以下に分けて置く。
+#       これらはリポジトリには含めない（tools/build_ceres_win.bat で作成するか、
+#       Releases の ceres アーカイブと Eigen 3.4.0 を README の手順で配置する）。
+#
+# EIGEN_MPL2_ONLY: Eigen の LGPL 部分（SimplicialCholesky 等）を取り込むとコンパイルエラーにし、
+#                  バイナリに MPL-2.0 以外の Eigen コードが入らないことを保証する。
+
+BACKEND_INC = ./backend/include
+WIN_INC     = ./backend/win/include
+WIN_LIB     = ./backend/win/lib
+
+PKG_CPPFLAGS = -I$(BACKEND_INC) \
+               -I$(WIN_INC) \
+               -I$(WIN_INC)/eigen3 \
+               -I$(WIN_INC)/ceres/internal/miniglog \
+               -DARMA_USE_CURRENT -DARMA_64BIT_WORD \
+               -DEIGEN_MPL2_ONLY
+
+PKG_CXXFLAGS = $(SHLIB_OPENMP_CXXFLAGS)
+
+PKG_LIBS = $(SHLIB_OPENMP_CXXFLAGS) \
+           -L$(WIN_LIB) -lceres \
+           -lboost_timer-mt-x64 \
+           $(LAPACK_LIBS) $(BLAS_LIBS) $(FLIBS) -lpthread
+
+BACKEND_OBJECTS = backend/src/estONRH.o \
+                  backend/src/estONRH_CUDA_glue.o \
+                  backend/src/estMitscherlich.o \
+                  backend/src/estGompertz.o \
+                  backend/src/estRichards.o \
+                  backend/src/estLogistic.o
+
+OBJECTS = RcppInterface.o $(BACKEND_OBJECTS)

@@ -1,5 +1,14 @@
+babel.json
 src/backend/build/*
 .vscode/*
 .claude/*
 *.so
 *.o
+*.dll
+
+# ビルド成果物（配布は GitHub Releases で行う）
+dist/
+
+# Windows ビルド用の依存物（ceres-solver / Eigen）。
+# tools/build_ceres_win.bat で作成するか、README の手順で入手して配置する。
+src/backend/win/

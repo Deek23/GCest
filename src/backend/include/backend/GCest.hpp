@@ -1,7 +1,6 @@
 #pragma once
 #include <omp.h>
 #include <string>
-#include <absl/log/initialize.h>
 #include <ceres/ceres.h>
 #include <boost/timer/timer.hpp>  // もう一つの時間計測
 
