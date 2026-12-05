@@ -1,45 +1,23 @@
 #!/bin/sh
 
-# Compile the Backend library first:
-echo "** COMPILING THE GCest BACKEND CODE NOW! **"
+# Windows ではバックエンドを CMake で別 DLL にせず、
+# src/Makevars.win で GCest.dll に直接コンパイル・静的リンクする。
+# Ceres / Eigen は src/backend/win/{lib,include} に配置しておく（リポジトリには含まない）。
+#   - tools/build_ceres_win.bat で Rtools を使って作成する、または
+#   - GitHub Releases の ceres アーカイブと Eigen 3.4.0 を README の手順で配置する。
 
-BUILD_DIR="src/backend/build"
-INSTALL_DIR="src"
+HINT="See README ([install] Windows source build): run tools/build_ceres_win.bat, or download the ceres archive from GitHub Releases and Eigen 3.4.0."
 
-mkdir -p "$BUILD_DIR"
-mkdir -p "$INSTALL_DIR"
-
-cd "$BUILD_DIR" || {
-	echo "Build dir was not made! Check if you have permissions..."
+if [ ! -f "src/backend/win/lib/libceres.a" ] || [ ! -f "src/backend/win/include/ceres/ceres.h" ]; then
+	echo "ERROR: ceres-solver not found in src/backend/win (lib/libceres.a, include/ceres)."
+	echo "       ${HINT}"
 	exit 1
-}	
-
-# CUDA 加速ビルドの切替 (環境変数 GCEST_WITH_CUDA=ON でON)
-CUDA_OPT="${GCEST_WITH_CUDA:-OFF}"
-echo "** WITH_CUDA=${CUDA_OPT} **"
-
-cmake .. -DCMAKE_BUILD_TYPE=Release -DWITH_CUDA=${CUDA_OPT} || {
-	echo "CMake configuration failed..."
-	exit 1
-}
-
-cmake --build . || {
-	echo "Build failed..."
-	exit 1
-}
-
-# Copy the binary in src/
-DLL_NAME="BACKEND.dll"
-if [ -f "$DLL_NAME" ]; then
-	cp "$DLL_NAME" "../../../$INSTALL_DIR/"
-elif [ -f "Release/$DLL_NAME" ]; then
-	cp "Release/$DLL_NAME" "../../../$INSTALL_DIR/"
-else
-	echo "Could not find built $DLL_NAME"
+fi
+if [ ! -f "src/backend/win/include/eigen3/Eigen/Core" ]; then
+	echo "ERROR: Eigen headers not found in src/backend/win/include/eigen3."
+	echo "       ${HINT}"
 	exit 1
 fi
 
-echo "** SUCCESSFULLY BUILT The GCest BACKEND CODE! **"
-
-
+echo "** GCest (Windows): backend sources are compiled via src/Makevars.win **"
 exit 0

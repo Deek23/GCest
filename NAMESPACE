@@ -1,2 +1,2 @@
-useDynLib(GCest, .registration = TRUE)
+useDynLib(GCest, .registration = TRUE, .fixes = "C_")
 exportPattern("^[[:alpha:]]+")

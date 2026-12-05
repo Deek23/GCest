@@ -1,0 +1,49 @@
+GCest - copyrights and licenses of included and linked software
+=================================================================
+
+GCest itself is distributed under the MIT license (see the file LICENSE).
+
+The source package does not bundle third-party source code. The Windows
+binary package (GCest_<version>.zip) statically links the components listed
+below into libs/x64/GCest.dll. The full license texts are installed in the
+"licenses" folder of the package (system.file("licenses", package = "GCest")).
+
+
+1. Ceres Solver 2.2.0  (Windows binary: statically linked)
+   Copyright 2023 Google Inc. All rights reserved.
+   http://ceres-solver.org/
+   License: BSD-3-Clause; some files are under the Apache License 2.0.
+            licenses/ceres-solver-LICENSE.txt
+   Source : https://github.com/ceres-solver/ceres-solver/tree/2.2.0
+   Built with tools/build_ceres_win.bat (MINIGLOG=ON, EIGENSPARSE=OFF,
+   SUITESPARSE=OFF, LAPACK=OFF, -DEIGEN_MPL2_ONLY).
+
+2. Eigen 3.4.0  (header-only; template code compiled into the binary)
+   Copyright the Eigen authors, https://eigen.tuxfamily.org/
+   License: MPL-2.0 (licenses/MPL-2.0.txt)
+   Source : https://gitlab.com/libeigen/eigen/-/tree/3.4.0
+   GCest and Ceres are compiled with EIGEN_MPL2_ONLY, so no LGPL-licensed
+   part of Eigen is included.
+
+3. Armadillo  (header-only, via the R package RcppArmadillo)
+   Copyright 2008-2016 Conrad Sanderson (http://conradsanderson.id.au)
+   Copyright 2008-2016 National ICT Australia (NICTA)
+   and other contributors, https://arma.sourceforge.net/
+   License: Apache-2.0 (licenses/Apache-2.0.txt)
+
+4. Rcpp / RcppArmadillo  (header code compiled into the binary)
+   Copyright Dirk Eddelbuettel, Romain Francois, Doug Bates and others
+   License: GPL (>= 2). The GPL texts are distributed with R
+            (R.home("share/licenses")).
+   The complete source code of GCest is available at
+   https://github.com/Deek23/GCest
+
+5. Boost.Timer / Boost.Chrono  (Windows binary: statically linked from Rtools)
+   https://www.boost.org/
+   License: BSL-1.0 (licenses/BSL-1.0.txt)
+
+6. GCC runtime libraries (libstdc++, libgcc, libgomp) and the mingw-w64
+   runtime  (Windows binary: statically linked by the Rtools toolchain)
+   License: GPL-3.0 with the GCC Runtime Library Exception (GCC runtime);
+            mingw-w64 runtime license (ZPL / public domain).
+   https://gcc.gnu.org/  https://www.mingw-w64.org/

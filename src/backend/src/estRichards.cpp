@@ -60,7 +60,7 @@ namespace backend
 			for (int i = data.init - 20; i <= data.end - 20; ++i)
 			{
 				// 実際のコスト関数: AutoDiffCostFunction<最適化したい関数, 残差の次元数, パラメータ1の次元数, 2の次元数, 3の次元数...>(x_data, y_data)
-				ceres::CostFunction *costFunc = new ceres::AutoDiffCostFunction<RichardsResidual, 1, n_parameter>(data.age(i), data.height(i));
+				ceres::CostFunction *costFunc = new ceres::AutoDiffCostFunction<RichardsResidual, 1, n_parameter>(new RichardsResidual(data.age(i), data.height(i)));
 				problem.AddResidualBlock(
 						costFunc,										// 当てはめ用データ
 						new ceres::CauchyLoss(0.5), // 残差をnullでなくてloss関数にすると、外れ値に対応出来る。

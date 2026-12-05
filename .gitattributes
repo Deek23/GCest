@@ -1,2 +1,10 @@
 configure text eol=lf
+configure.win text eol=lf
 *.sh text eol=lf
+src/Makevars text eol=lf
+src/Makevars.win text eol=lf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.tif binary
+*.a binary
+*.zip binary
