@@ -87,11 +87,6 @@ cd /d <GCest>\dist
 R CMD INSTALL --preclean --clean --no-multiarch ..
 ```
 
-#### 3. Releases への登録（メンテナ向け）
-GitHub の Releases に、次のファイルを添付して公開します（いずれも `dist\` に作成され、リポジトリには含めません）。
--   `dist\R-<x.y>\GCest_<version>.zip` … R のマイナーバージョンごとの Windows バイナリパッケージ
--   `dist\ceres-2.2.0-win-x86_64-gcc<version>.zip` … ソースからビルドする利用者向けの ceres-solver（ヘッダ・`libceres.a`・ライセンス文書・NOTICE を同梱）
-
 ### Linux / WSL2
 `configure` から CMake でバックエンド (`libBACKEND.so`) をビルドします。ceres-solver, Eigen3, Boost (timer) を事前にインストールしてください。
 環境変数 `GCEST_WITH_CUDA=ON` を指定すると CUDA 版をビルドします（ceres-solver 本体も `-DUSE_CUDA=ON` でビルドされている必要があります）。
@@ -110,7 +105,7 @@ terra ライブラリの rast コマンドでラスタファイルを読み込�
 -   initparam: パラメータの初期値
 -   max_iter: 非線形最小二乗法推定の最大試行回数
 -   useCUDA: ceres-solver を GPU で実行するか
-    -  ※ 注意： 現時点では ONRH でのみ有効です（CPU より 1.5倍程度は高速になります）。
+    -  ※ 注意： 現時点では ONRH でのみ有効です（シングルスレッドの場合、CPU より 1.5倍程度は高速になります）。
     -  ※ Windows 版は CUDA 非対応です。TRUE を指定しても警告を出して CPU で計算します。
 となります。
 
